@@ -1,0 +1,5 @@
+{
+  "name": "AI Attendance Pro",
+  "description": "Automatic student attendance system using QR codes and AI face verification.",
+  "requestFramePermissions": ["camera"]
+}

@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "AttendanceSession": {
+      "title": "Attendance Session",
+      "description": "A class session for which attendance is being taken",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "className": { "type": "string" },
+        "qrSecret": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "className", "qrSecret", "isActive"]
+    },
+    "AttendanceRecord": {
+      "title": "Attendance Record",
+      "description": "A student's attendance entry",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "faceVerified": { "type": "boolean" },
+        "photoData": { "type": "string", "description": "Base64 encoded face capture" }
+      },
+      "required": ["sessionId", "studentName", "rollNumber", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    },
+    "sessions": {
+      "schema": "AttendanceSession",
+      "description": "Active and past attendance sessions"
+    },
+    "attendance": {
+      "schema": "AttendanceRecord",
+      "description": "Individual attendance records"
+    }
+  }
+}
